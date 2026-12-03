@@ -1,0 +1,50 @@
+name: Daily forecast
+
+on:
+  schedule:
+    - cron: "15 10 * * *"   # every day 10:15 UTC (10:15 GMT / 11:15 BST) -> forecast for tomorrow
+  workflow_dispatch:        # "Run workflow" button for manual runs
+
+permissions:
+  contents: write           # needed to commit the new forecast files
+
+concurrency:
+  group: daily-forecast
+  cancel-in-progress: false
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore cached raw data
+        uses: actions/cache@v4
+        with:
+          path: data/live
+          key: live-data-gb-${{ github.run_id }}
+          restore-keys: live-data-gb-
+
+      - name: Run daily forecast
+        run: python scripts/daily_forecast.py
+
+      - name: Commit forecast
+        run: |
+          git config user.name  "gridwise-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add forecasts/
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "forecast: $(jq -r .target_date forecasts/status.json)"
+            git push
+          fi

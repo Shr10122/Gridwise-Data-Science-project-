@@ -1,0 +1,9 @@
+# One-click deploy of the API on Render (free tier): New + > Blueprint > pick this repo.
+# Render redeploys on every push, so the daily forecast commit refreshes the API automatically.
+services:
+  - type: web
+    name: gridwise-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true

@@ -1,0 +1,23 @@
+# Local "production" stack:  docker compose up --build
+#   API:        http://localhost:8000/docs
+#   Dashboard:  http://localhost:8501
+#   Forecaster: runs the daily job once at start-up, then every 24 h
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    volumes: ["./forecasts:/app/forecasts"]
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    command: streamlit run app/dashboard.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+    ports: ["8501:8501"]
+    volumes: ["./forecasts:/app/forecasts"]
+    restart: unless-stopped
+
+  forecaster:
+    build: .
+    command: sh -c "while true; do python scripts/daily_forecast.py; sleep 86400; done"
+    volumes: ["./forecasts:/app/forecasts", "./data:/app/data"]
+    restart: unless-stopped

@@ -1,0 +1,131 @@
+{
+  "overall": {
+    "seasonal_naive": {
+      "MAPE_%": 7.03489306654662,
+      "MAE_MW": 1928.9136345852896,
+      "RMSE_MW": 2592.220866783222
+    },
+    "ridge": {
+      "MAPE_%": 4.380541376504615,
+      "MAE_MW": 1152.9730766511173,
+      "RMSE_MW": 1509.5516645607595
+    },
+    "lightgbm": {
+      "MAPE_%": 3.4476550578112732,
+      "MAE_MW": 927.3005229394911,
+      "RMSE_MW": 1250.231592414653
+    },
+    "median": {
+      "MAPE_%": 3.664584761600264,
+      "MAE_MW": 980.4798205977165,
+      "RMSE_MW": 1306.959765832696
+    },
+    "interval_90": {
+      "coverage_%": 90.35602503912364,
+      "mean_width_MW": 4442.122577457786,
+      "winkler": 5750.355372354259
+    }
+  },
+  "covid_lockdown": {
+    "seasonal_naive": {
+      "MAPE_%": 9.952027564812244,
+      "MAE_MW": 2265.5375223347232,
+      "RMSE_MW": 3076.075504015241
+    },
+    "ridge": {
+      "MAPE_%": 6.9580789271330445,
+      "MAE_MW": 1617.9346898932029,
+      "RMSE_MW": 2164.3669003914974
+    },
+    "lightgbm": {
+      "MAPE_%": 6.599281445263892,
+      "MAE_MW": 1519.0032867797438,
+      "RMSE_MW": 2063.418506449901
+    },
+    "median": {
+      "MAPE_%": 7.305911911136375,
+      "MAE_MW": 1649.1799805024577,
+      "RMSE_MW": 2136.9648048602257
+    },
+    "interval_90": {
+      "coverage_%": 83.02561048243003,
+      "mean_width_MW": 6402.113601709611,
+      "winkler": 10462.564532610584
+    }
+  },
+  "excl_covid": {
+    "seasonal_naive": {
+      "MAPE_%": 6.676258752818278,
+      "MAE_MW": 1887.5288862854213,
+      "RMSE_MW": 2526.3468124135734
+    },
+    "ridge": {
+      "MAPE_%": 4.063657320891734,
+      "MAE_MW": 1095.8104092546566,
+      "RMSE_MW": 1408.1844102575735
+    },
+    "lightgbm": {
+      "MAPE_%": 3.060192166654142,
+      "MAE_MW": 854.5562203483083,
+      "RMSE_MW": 1109.8653845844226
+    },
+    "median": {
+      "MAPE_%": 3.216917756835592,
+      "MAE_MW": 898.2694106628801,
+      "RMSE_MW": 1164.7837488893124
+    },
+    "interval_90": {
+      "coverage_%": 91.25723072417075,
+      "mean_width_MW": 4201.160072535856,
+      "winkler": 5171.033472956854
+    }
+  },
+  "skill_vs_naive_%": {
+    "ridge": 41.94470785497931,
+    "lightgbm": 54.72619112971353
+  },
+  "weather_robustness": {
+    "sigma_C": 1.5,
+    "MAPE_observed_weather_%": 3.7634733352590315,
+    "MAPE_noisy_weather_%": 3.778342710774971
+  },
+  "meta": {
+    "rows": 50064,
+    "features": [
+      "hour",
+      "dow",
+      "month",
+      "is_weekend",
+      "is_holiday",
+      "is_bridge",
+      "holiday_pop_share",
+      "xmas_period",
+      "doy_sin",
+      "doy_cos",
+      "hour_sin",
+      "hour_cos",
+      "is_dst",
+      "temp",
+      "hdh",
+      "cdh",
+      "temp_24h_mean",
+      "temp_72h_mean",
+      "humidity",
+      "cloud",
+      "wind",
+      "radiation",
+      "lag_48",
+      "lag_72",
+      "lag_168",
+      "lag_336",
+      "same_hour_4w_mean",
+      "roll_24_mean",
+      "roll_168_mean",
+      "roll_168_std"
+    ],
+    "test_period": [
+      "2019-01-01 00:00:00+00:00",
+      "2020-09-30 23:00:00+00:00"
+    ]
+  }
+}
