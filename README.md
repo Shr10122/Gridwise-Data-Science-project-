@@ -1,4 +1,4 @@
-# ⚡ GridWise — Probabilistic Day-Ahead Electricity Demand Forecasting for Great Britain
+#  GridWise — Probabilistic Day-Ahead Electricity Demand Forecasting for Great Britain
 
 GridWise forecasts **hourly national electricity demand for Great Britain one day ahead**, with
 **calibrated 90 % prediction intervals**, using official NESO / Elexon demand data and weather
@@ -7,7 +7,7 @@ backtest that includes the COVID-19 lockdown as a stress test.
 
 ![Forecast vs actual](reports/figures/forecast_week.png)
 
-## 🔴 Live daily service
+## Live daily service
 
 GridWise runs as a **production forecasting service**. Every day a GitHub Actions job pulls fresh
 GB national demand (Elexon BMRS) and weather forecasts (Open-Meteo), retrains the models,
