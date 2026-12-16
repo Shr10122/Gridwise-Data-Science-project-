@@ -1,21 +1,21 @@
 {
   "target_date": "2026-12-17",
-  "issued_at_utc": "2026-12-16T04:46:47+00:00",
-  "last_load_observation_utc": "2026-12-16 03:00:00+00:00",
+  "issued_at_utc": "2026-12-16T19:56:53+00:00",
+  "last_load_observation_utc": "2026-12-16 18:00:00+00:00",
   "model": {
     "holdout_days": 28,
-    "holdout_MAPE_%": 2.6781190359573803,
-    "holdout_MAE_MW": 845.3180456687168,
-    "train_rows": 34346,
+    "holdout_MAPE_%": 2.580968310746707,
+    "holdout_MAE_MW": 810.2547301548994,
+    "train_rows": 34361,
     "train_start": "2023-01-15 00:00:00+00:00",
-    "train_end": "2026-12-16 03:00:00+00:00"
+    "train_end": "2026-12-16 18:00:00+00:00"
   },
   "live_accuracy": {
     "days_scored": 26,
-    "live_MAPE_%": 2.729907875480579,
-    "live_MAE_MW": 859.5281456953643,
-    "live_interval_coverage_%": 94.20529801324503,
-    "live_winkler": 5401.521854304636,
+    "live_MAPE_%": 2.7424056032301825,
+    "live_MAE_MW": 864.7861066235865,
+    "live_interval_coverage_%": 94.34571890145395,
+    "live_winkler": 5389.046203554119,
     "daily_MAPE_%": {
       "2026-11-20": 2.102,
       "2026-11-21": 2.681,
@@ -42,9 +42,9 @@
       "2026-12-13": 1.766,
       "2026-12-14": 4.752,
       "2026-12-15": 3.608,
-      "2026-12-16": 2.262
+      "2026-12-16": 3.039
     }
   },
-  "peak_forecast_mw": 38227.9,
+  "peak_forecast_mw": 38510.9,
   "peak_hour_local": "2026-12-17 17:00"
 }
